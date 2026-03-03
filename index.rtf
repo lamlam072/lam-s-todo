@@ -1,0 +1,125 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww28600\viewh18000\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">\
+<meta name="apple-mobile-web-app-capable" content="yes">\
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\
+<meta name="apple-mobile-web-app-title" content="Macaron To-Do">\
+\
+<title>Macaron To-Do</title>\
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">\
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">\
+<style>\
+:root \{\
+  --m-pink: #F4A7BB; --m-peach: #FDCFB3; --m-yellow: #FDE9A9;\
+  --m-mint: #B8E6D0; --m-blue: #A8D8EA; --m-lavender: #D4B8E0;\
+  --m-rose: #E8B4CB; --m-cream: #FFF5E4;\
+  --m-pink-s: #fce4ec; --m-peach-s: #fff3e0; --m-yellow-s: #fffde7;\
+  --m-mint-s: #e8f5e9; --m-blue-s: #e3f2fd; --m-lavender-s: #f3e5f5;\
+  --m-rose-s: #fce4ec; --m-cream-s: #fffbf0;\
+  --bg: #FFF9F0; --card: #FFFFFF; --card-alt: #fffaf5;\
+  --text1: #5A4050; --text2: #8A7080; --text3: #B09AAA;\
+  --shd: rgba(180,140,160,0.12); --shd2: rgba(180,140,160,0.22);\
+  --green: #7BC8A4; --red-soft: #f28b82;\
+  --bar-bg: #f0e4ee; --divider: #f5eaf2;\
+  --modal-overlay: rgba(90,64,80,0.35);\
+  --input-bg: #fff; --input-border: #e8dce4;\
+\}\
+html.dark \{\
+  --bg: #2A2030; --card: #362A3E; --card-alt: #3A2E42;\
+  --text1: #F0E4F0; --text2: #C0B0C0; --text3: #887888;\
+  --shd: rgba(0,0,0,0.25); --shd2: rgba(0,0,0,0.35);\
+  --bar-bg: #3A2E42; --divider: #4A3E52;\
+  --modal-overlay: rgba(20,14,24,0.6);\
+  --input-bg: #443852; --input-border: #5A4E62;\
+  --m-pink: #C97A90; --m-peach: #C9A080; --m-yellow: #C9B870;\
+  --m-mint: #80B898; --m-blue: #80AAC0; --m-lavender: #A888B8;\
+  --m-rose: #B888A0; --m-cream: #C9B898;\
+  --m-pink-s: #3E2A32; --m-peach-s: #3E3228; --m-yellow-s: #3E3A22;\
+  --m-mint-s: #2A3E30; --m-blue-s: #2A3240; --m-lavender-s: #342A3E;\
+  --m-rose-s: #3E2A32; --m-cream-s: #3E3828;\
+\}\
+* \{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; \}\
+body \{\
+  font-family:'Quicksand',sans-serif; background:var(--bg);\
+  color:var(--text1); min-height:100vh; overflow-x:hidden;\
+  padding-top: env(safe-area-inset-top);\
+\}\
+.bubbles \{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; \}\
+.bubble \{ position:absolute; border-radius:50%; opacity:.16; animation:bFloat 20s ease-in-out infinite; \}\
+@keyframes bFloat \{ 0%,100%\{transform:translateY(0) scale(1)\} 50%\{transform:translateY(-28px) scale(1.04)\} \}\
+.app \{ position:relative; z-index:1; max-width:700px; margin:0 auto; padding:24px 16px 50px; \}\
+.hdr \{ text-align:center; margin-bottom:22px; \}\
+.hdr-icon \{ font-size:36px; display:inline-block; animation:wiggle 2.6s ease-in-out infinite; \}\
+@keyframes wiggle \{ 0%,100%\{transform:rotate(0)\} 25%\{transform:rotate(-8deg)\} 75%\{transform:rotate(8deg)\} \}\
+.hdr h1 \{ font-family:'Caveat',cursive; font-size:2.3rem; background:linear-gradient(135deg,var(--m-pink),var(--m-lavender),var(--m-blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; \}\
+.prog \{ background:var(--card); border-radius:20px; padding:18px 20px; margin-bottom:18px; box-shadow:0 4px 18px var(--shd); \}\
+.prog-bar-bg \{ width:100%; height:13px; background:var(--bar-bg); border-radius:10px; overflow:hidden; \}\
+.prog-bar \{ height:100%; width:0%; background:linear-gradient(90deg,var(--m-pink),var(--m-blue)); transition:width .5s; \}\
+.toolbar \{ display:flex; gap:8px; margin-bottom:16px; \}\
+.btn \{ padding:9px 16px; border-radius:14px; border:none; font-weight:600; cursor:pointer; background:var(--card); \}\
+.btn-primary \{ background:var(--m-pink); color:#fff; \}\
+.tasks \{ display:flex; flex-direction:column; gap:10px; \}\
+.task \{ background:var(--card); border-radius:18px; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 3px 14px var(--shd); border-left:5px solid transparent; \}\
+.task.done \{ opacity: 0.5; \}\
+.c-pink \{ border-left-color:var(--m-pink); \} .c-blue \{ border-left-color:var(--m-blue); \}\
+.t-info \{ flex:1; \} .t-name \{ font-weight:600; \}\
+.modal-overlay \{ position:fixed; inset:0; background:rgba(0,0,0,0.3); display:none; align-items:center; justify-content:center; z-index:100; \}\
+.modal-overlay.open \{ display:flex; \}\
+.modal \{ background:white; padding:20px; border-radius:20px; width:90%; max-width:400px; \}\
+</style>\
+</head>\
+<body>\
+<div class="bubbles" id="bubbles"></div>\
+<div class="app">\
+  <div class="hdr">\
+    <div class="hdr-icon">\uc0\u55358 \u56769 </div>\
+    <h1>Macaron To-Do</h1>\
+    <div class="sub">Starting from 3:00 PM <i class="fas fa-clock"></i></div>\
+  </div>\
+  <div class="prog">\
+    <div class="prog-top"><span>Progress</span> <span id="pCount">0 / 8</span></div>\
+    <div class="prog-bar-bg"><div class="prog-bar" id="pBar"></div></div>\
+  </div>\
+  <div class="toolbar">\
+    <button class="btn btn-primary" onclick="openAddModal()">+ Add Task</button>\
+  </div>\
+  <div class="tasks" id="taskList"></div>\
+</div>\
+\
+<div class="modal-overlay" id="addModal">\
+  <div class="modal">\
+    <h3>\uc0\u55356 \u57200  New Task</h3>\
+    <input type="text" id="fName" placeholder="Task name..." style="width:100%; padding:10px; margin:10px 0;">\
+    <button class="btn btn-primary" onclick="saveTask()">Save</button>\
+    <button class="btn" onclick="closeAddModal()">Cancel</button>\
+  </div>\
+</div>\
+\
+<script>\
+var tasks=[\
+  \{id:1,name:"\uc0\u27927 \u34923  (Laundry)",tag:"Home",time:"15:00",emoji:"\u55358 \u56826 ",color:"pink",done:false\},\
+  \{id:2,name:"BJC2115 Proposal",tag:"Coursework",time:"15:30",emoji:"\uc0\u55357 \u56541 ",color:"blue",done:false\},\
+  \{id:3,name:"\uc0\u38728 \u20462  (Devotion)",tag:"Spiritual",time:"16:30",emoji:"\u55357 \u56650 \u65039 ",color:"lavender",done:false\},\
+  \{id:4,name:"\uc0\u38321 \u35712 \u26597 \u32147 \u26448 \u26009  (Bible Study)",tag:"Spiritual",time:"17:00",emoji:"\u55357 \u56534 ",color:"rose",done:false\},\
+  \{id:5,name:"MGT4001 Haidilao Analysis",tag:"Coursework",time:"17:30",emoji:"\uc0\u55357 \u56522 ",color:"peach",done:false\},\
+  \{id:6,name:"BJC3216 Individual Assignment",tag:"Coursework",time:"18:30",emoji:"\uc0\u9999 \u65039 ",color:"mint",done:false\},\
+  \{id:7,name:"Dinner\uc0\u65288 \u29038 \u39151 \u65311 \u65289 ",tag:"Home",time:"19:30",emoji:"\u55356 \u57203 ",color:"yellow",done:false\},\
+  \{id:8,name:"Advertising Competition",tag:"Project",time:"20:30",emoji:"\uc0\u55356 \u57286 ",color:"cream",done:false\}\
+];\
+\
+function render()\{\
+  var list=document.getElementById('taskList');\
+  list.innerHTML='';\
+  tasks.forEach(function(t,i)\{\
+    var el=document.createElement('div');\
+    el.className='task c-'+t.color+(t.done?' done':'');\
+    el.innerHTML='<div class="t-info}
